@@ -1,0 +1,258 @@
+/* ===============================
+   Core Theme Variables
+=============================== */
+:root {
+  --bg-dark: #0f1724;
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --glass: rgba(255, 255, 255, 0.04);
+  --accent: #6f42c1;
+  --muted: rgba(255, 255, 255, 0.75);
+  --text-high: rgba(255, 255, 255, 0.97);
+  --text-mid: rgba(255, 255, 255, 0.85);
+  --text-low: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* ===============================
+   Background & Base Styling
+=============================== */
+html, body {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(120deg, #0d1220, #111a2e);
+  color: var(--text-high);
+  overflow-x: hidden;
+}
+
+/* Animated Background Layer */
+#bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(111,66,193,0.12), rgba(0,110,255,0.06));
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+#bg-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ===============================
+   Cards & Glass UI
+=============================== */
+.card {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px !important;
+  backdrop-filter: blur(6px);
+}
+
+.player-card, .playlist-card {
+  color: var(--text-high) !important;
+}
+
+/* ===============================
+   Playlist UI
+=============================== */
+.playlist-card .list-group-item {
+  background: transparent;
+  color: var(--text-low);
+  border: 0;
+  padding: 0.8rem 0.6rem;
+  transition: all .25s ease;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-radius: 12px;
+}
+
+.playlist-card .list-group-item:hover {
+  transform: translateX(6px);
+  background: linear-gradient(90deg, rgba(111,66,193,0.15), rgba(0,110,255,0.08));
+  color: var(--text-high);
+  box-shadow: 0 6px 18px rgba(15,23,36,0.45);
+}
+
+.playlist-card .list-group-item.active {
+  background: rgba(0, 123, 255, 0.18);
+  color: white;
+  transform: none;
+  box-shadow: 0 10px 30px rgba(111,66,193,0.12);
+}
+
+/* Thumbnail */
+.song-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(2,6,23,0.6);
+  transition: transform .35s ease;
+}
+
+.list-group-item:hover .song-thumb { transform: scale(1.04); }
+
+/* Text inside playlist */
+.song-title {
+  font-weight: 600;
+  font-size: 0.975rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-sub {
+  font-size: 0.82rem;
+  color: var(--text-mid) !important;
+}
+
+/* ===============================
+   Player Section
+=============================== */
+.player-card .cover-wrap {
+  width: 230px;
+  text-align: center;
+}
+
+.cover-outer {
+  width: 190px;
+  height: 190px;
+  margin: 0 auto;
+  border-radius: 50%;
+  padding: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 40px rgba(2,6,23,0.6);
+  transition: transform .45s cubic-bezier(.2,.9,.2,1);
+}
+
+.cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform .75s linear;
+  box-shadow: 0 10px 30px rgba(111,66,193,0.12);
+}
+
+.cover-outer.playing .cover-img {
+  animation: spin 12s linear infinite;
+}
+
+#title {
+  color: var(--text-high) !important;
+  font-weight: 600;
+}
+
+#artist {
+  color: var(--text-mid) !important;
+}
+
+/* Volume text fix */
+.volume-label {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 500;
+}
+
+/* ===============================
+   Buttons & Controls
+=============================== */
+.play-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  font-size: 1.75rem;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.play-btn:active { transform: scale(.96); }
+
+.control-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  font-size: 1.15rem;
+}
+
+/* ===============================
+   Progress Bar
+=============================== */
+.progress {
+  background: rgba(255,255,255,0.08) !important;
+  border-radius: 999px !important;
+}
+
+.progress .progress-bar {
+  background: rgba(0, 123, 255, 0.9) !important;
+  transition: width .12s linear;
+}
+
+/* ===============================
+   Volume Slider
+=============================== */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  width: 140px;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 6px 14px rgba(2,6,23,0.6);
+}
+
+/* ===============================
+   Footer Tips
+=============================== */
+.player-tips {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 500;
+}
+
+/* ===============================
+   Animation Effects
+=============================== */
+@keyframes pulseIn {
+  from { transform: translateY(6px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===============================
+   Responsive
+=============================== */
+@media (max-width: 991px) {
+  .player-card .card-body {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Selection Highlight */
+::selection {
+  background: rgba(255, 255, 255, 0.3);
+}
